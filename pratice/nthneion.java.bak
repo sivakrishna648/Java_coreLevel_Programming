@@ -1,0 +1,35 @@
+import java.util.Scanner;
+
+class nthneion {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter n value..");
+        int n = sc.nextInt();
+
+        int countneion = 0;
+
+        for (int i = 1; ; i++) {
+
+            long temp = i;
+            long sqrt = temp * temp;   // use long here
+            long sum = 0;
+
+            while (sqrt > 0) {        // correct loop condition
+                long ld = sqrt % 10;  // ld must be long
+                sum += ld;
+                sqrt /= 10;
+            }
+
+            if (temp == sum) {
+                countneion++;
+                System.out.println(temp + " ");
+            }
+
+            if (countneion == n) {
+                break;
+            }
+        }
+
+        sc.close();
+    }
+}

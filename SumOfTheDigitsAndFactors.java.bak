@@ -1,0 +1,24 @@
+import java.util.Scanner;
+class Sum_ofthe_Digits_and_Factors 
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.print("Enter your number: ");
+		int num = sc.nextInt();
+		int sum = 0;
+		int temp = num;
+		while (num>0)
+		{
+			int ld = num%10;
+			sum = sum + ld;
+			num = num/10;
+		}
+		   for (int i =1;i<=sum;i++)
+		  {
+			if(sum%i==0)
+		  }
+		System.out.println("The sum of given number"+temp+"= "+sum);
+		System.out.println("The factors of given number"+sum+"= "+i);
+	}
+}

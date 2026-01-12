@@ -1,0 +1,156 @@
+import java.util.Scanner;
+
+class Sindhu {
+
+    // Method to create and return the pattern as a String[] array
+    public static String[] Spattern(int row, int col) {
+        String[] arr = new String[row];
+
+        for (int i = 1; i <= row; i++) {
+            StringBuilder sb = new StringBuilder();
+            for (int j = 1; j <= col; j++) {
+                if ((i==1 && j!=1) || 
+                    (j==1 && i<row/2+1 && i!=1) ||
+                    (j==col && i>row/2+1 && i!=row) ||
+                    (i==row && j!=col) ||
+                    (i==row/2+1 && j!=1 && j!=col))
+                {
+                    sb.append("* ");
+                } else {
+                    sb.append("  ");
+                }
+            }
+            arr[i-1] = sb.toString();
+        }
+
+        return arr;
+    }
+
+    public static String[] Ipattern(int row, int col) {
+        String[] arr = new String[row];
+
+        for (int i = 1; i <= row; i++) {
+            StringBuilder sb = new StringBuilder();
+            for (int j = 1; j <= col; j++) {
+                if (i==1 || i==row || j==col/2+1) {
+                    sb.append("* ");
+                } else {
+                    sb.append("  ");
+                }
+            }
+            arr[i-1] = sb.toString();
+        }
+
+        return arr;
+    }
+
+    public static String[] Npattern(int row, int col) {
+        String[] arr = new String[row];
+
+        for (int i = 1; i <= row; i++) {
+            StringBuilder sb = new StringBuilder();
+            for (int j = 1; j <= col; j++) {
+                if (j==1 || j==col || i==j) {
+                    sb.append("* ");
+                } else {
+                    sb.append("  ");
+                }
+            }
+            arr[i-1] = sb.toString();
+        }
+
+        return arr;
+    }
+
+    public static String[] Dpattern(int row, int col) {
+        String[] arr = new String[row];
+
+        for (int i = 1; i <= row; i++) {
+            StringBuilder sb = new StringBuilder();
+            for (int j = 1; j <= col; j++) {
+                if ((i==1 && j!=col) || 
+                    (j==1) ||
+                    (i==row && j!=col) ||
+                    (j==col && i!=1 && i!=row))
+                {
+                    sb.append("* ");
+                } else {
+                    sb.append("  ");
+                }
+            }
+            arr[i-1] = sb.toString();
+        }
+
+        return arr;
+    }
+
+    public static String[] Hpattern(int row, int col) {
+        String[] arr = new String[row];
+
+        for (int i = 1; i <= row; i++) {
+            StringBuilder sb = new StringBuilder();
+            for (int j = 1; j <= col; j++) {
+                if (j==1 || j==col || i==row/2+1) {
+                    sb.append("* ");
+                } else {
+                    sb.append("  ");
+                }
+            }
+            arr[i-1] = sb.toString();
+        }
+
+        return arr;
+    }
+
+    public static String[] Upattern(int row, int col) {
+        String[] arr = new String[row];
+
+        for (int i = 1; i <= row; i++) {
+            StringBuilder sb = new StringBuilder();
+            for (int j = 1; j <= col; j++) {
+                if ((j==1 && i!=row) ||
+                    (j==col && i!=row) ||
+                    (i==row && j!=col && j!=1))
+                {
+                    sb.append("* ");
+                } else {
+                    sb.append("  ");
+                }
+            }
+            arr[i-1] = sb.toString();
+        }
+
+        return arr;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter number of rows: ");
+        int row = sc.nextInt();
+
+        System.out.println("Enter number of columns: ");
+        int col = sc.nextInt();
+
+        // Get all patterns
+        String[] s = Spattern(row, col);
+        String[] iP = Ipattern(row, col);
+        String[] n = Npattern(row, col);
+        String[] d = Dpattern(row, col);
+        String[] h = Hpattern(row, col);
+        String[] u = Upattern(row, col);
+
+        // Print side by side
+        for (int r = 0; r < row; r++) {
+            System.out.println(
+                s[r] + "   " +
+                iP[r] + "   " +
+                n[r] + "   " +
+                d[r] + "   " +
+                h[r] + "   " +
+                u[r]
+            );
+        }
+    }
+}

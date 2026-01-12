@@ -1,0 +1,18 @@
+import java.util.Scanner;
+class SwaptwoNumbers 
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.print("Enter your a value: ");
+		int a = sc.nextInt();
+		System.out.print("Enter your b value: ");
+		int b = sc.nextInt();
+		 
+		int temp = a;
+		a = b;
+		b = temp;
+		System.out.println("after swaping of a: "+a);
+		System.out.println("after swaping of b: "+b);
+	}
+}

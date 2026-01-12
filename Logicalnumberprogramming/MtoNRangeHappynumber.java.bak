@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class MtoNRangeHappynumber {
+
+    public static boolean isHappy(int num) {
+        int sum = 0;
+
+        while (true) {
+            while (num > 0) {
+                int digit = num % 10;
+                sum += digit * digit;
+                num /= 10;
+            }
+
+            if (sum == 1) {
+                return true;
+            }
+            if (sum == 4) {
+                return false;
+            }
+
+            num = sum;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter the m number:");
+        int m = sc.nextInt();
+
+        System.out.println("Enter the n number:");
+        int n = sc.nextInt();
+
+        for (int i = m; i <= n; i++) {
+            if (isHappy(i)) {
+                System.out.println(i + " is a happy number");
+            } else {
+                System.out.println(i + " is a sad number");
+            }
+        }
+    }
+}
